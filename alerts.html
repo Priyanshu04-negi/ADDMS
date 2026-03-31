@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Debris Alerts - ADDMS AI</title>
+    <meta name="description" content="Real-time space debris collision alerts and threat monitoring system for orbital safety management.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="alerts.css">
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="m4.93 4.93 4.24 4.24"/>
+                        <path d="m14.83 9.17 4.24-4.24"/>
+                        <path d="m14.83 14.83 4.24 4.24"/>
+                        <path d="m9.17 14.83-4.24 4.24"/>
+                    </svg>
+                </div>
+                <span class="nav-title">ADDMS AI</span>
+            </div>
+
+            <div class="nav-menu desktop-only">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#crisis" class="nav-link">Crisis Overview</a>
+                <a href="index.html#solution" class="nav-link">Technology</a>
+                <a href="alerts.html" class="nav-link active">Alerts</a>
+                <a href="map.html" class="nav-link">Orbital Map</a>
+                <button class="btn btn-primary">Request Demo</button>
+            </div>
+
+            <button class="mobile-menu-btn mobile-only" onclick="toggleMobileMenu()">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link" onclick="closeMobileMenu()">Home</a>
+            <a href="index.html#crisis" class="mobile-nav-link" onclick="closeMobileMenu()">Crisis Overview</a>
+            <a href="index.html#solution" class="mobile-nav-link" onclick="closeMobileMenu()">Technology</a>
+            <a href="alerts.html" class="mobile-nav-link active" onclick="closeMobileMenu()">Alerts</a>
+            <a href="map.html" class="mobile-nav-link" onclick="closeMobileMenu()">Orbital Map</a>
+            <button class="btn btn-primary" onclick="closeMobileMenu()">Request Demo</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Header -->
+        <section class="alerts-header">
+            <div class="container">
+                <div class="badge badge-warning">Live Monitoring System</div>
+                <h1 class="page-title">Space Debris Alerts</h1>
+                <p class="page-description">
+                    Real-time collision threat monitoring and automated alert system for critical space infrastructure protection.
+                </p>
+                
+                <div class="alert-summary">
+                    <div class="summary-card critical">
+                        <div class="summary-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                            </svg>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-number">3</div>
+                            <div class="summary-label">Critical Alerts</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card medium">
+                        <div class="summary-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-number">12</div>
+                            <div class="summary-label">Medium Risk</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card low">
+                        <div class="summary-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-number">28</div>
+                            <div class="summary-label">Low Risk</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card monitoring">
+                        <div class="summary-icon">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-number">127</div>
+                            <div class="summary-label">Objects Tracked</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alerts Dashboard -->
+        <section class="alerts-dashboard">
+            <div class="container">
+                <div class="dashboard-controls">
+                    <div class="filter-group">
+                        <label for="riskFilter">Filter by Risk Level:</label>
+                        <select id="riskFilter" onchange="filterAlerts()">
+                            <option value="all">All Alerts</option>
+                            <option value="critical">Critical</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    
+                    <div class="view-toggle">
+                        <button class="toggle-btn active" onclick="setView('list')">List View</button>
+                        <button class="toggle-btn" onclick="setView('grid')">Grid View</button>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="refreshAlerts()">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="alerts-container" id="alertsContainer">
+                    <!-- Critical Alerts -->
+                    <div class="alert-card critical" data-risk="critical">
+                        <div class="alert-header">
+                            <div class="alert-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                </svg>
+                            </div>
+                            <div class="alert-status">
+                                <span class="status-badge critical">CRITICAL</span>
+                                <span class="alert-time">2 min ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-content">
+                            <h3 class="alert-title">ISS Collision Risk - Debris Fragment D-4851</h3>
+                            <p class="alert-description">
+                                High-velocity debris fragment on collision course with International Space Station. 
+                                Projected closest approach: 127 meters at 14:23 UTC.
+                            </p>
+                            <div class="alert-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Object ID:</span>
+                                    <span class="detail-value">D-4851</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Altitude:</span>
+                                    <span class="detail-value">412 km</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Velocity:</span>
+                                    <span class="detail-value">7.65 km/s</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Probability:</span>
+                                    <span class="detail-value">1:2,840</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="btn btn-primary btn-small">View Details</button>
+                            <button class="btn btn-outline btn-small">Acknowledge</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-card critical" data-risk="critical">
+                        <div class="alert-header">
+                            <div class="alert-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                </svg>
+                            </div>
+                            <div class="alert-status">
+                                <span class="status-badge critical">CRITICAL</span>
+                                <span class="alert-time">8 min ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-content">
+                            <h3 class="alert-title">Starlink Constellation Threat - Debris Cluster DC-9912</h3>
+                            <p class="alert-description">
+                                Large debris cluster detected on intersecting trajectory with Starlink satellites. 
+                                Multiple assets at risk within 6-hour window.
+                            </p>
+                            <div class="alert-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Object ID:</span>
+                                    <span class="detail-value">DC-9912</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Altitude:</span>
+                                    <span class="detail-value">550 km</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Fragments:</span>
+                                    <span class="detail-value">23 tracked</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Risk Window:</span>
+                                    <span class="detail-value">6 hours</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="btn btn-primary btn-small">View Details</button>
+                            <button class="btn btn-outline btn-small">Acknowledge</button>
+                        </div>
+                    </div>
+
+                    <!-- Medium Risk Alerts -->
+                    <div class="alert-card medium" data-risk="medium">
+                        <div class="alert-header">
+                            <div class="alert-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="alert-status">
+                                <span class="status-badge medium">MEDIUM</span>
+                                <span class="alert-time">15 min ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-content">
+                            <h3 class="alert-title">GPS Satellite Proximity Alert - Object S-7721</h3>
+                            <p class="alert-description">
+                                Unknown object approaching GPS constellation orbit. Monitoring for potential 
+                                navigation service disruption.
+                            </p>
+                            <div class="alert-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Object ID:</span>
+                                    <span class="detail-value">S-7721</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Altitude:</span>
+                                    <span class="detail-value">20,180 km</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Closest Approach:</span>
+                                    <span class="detail-value">2.4 km</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Time to CPA:</span>
+                                    <span class="detail-value">4h 23m</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="btn btn-primary btn-small">View Details</button>
+                            <button class="btn btn-outline btn-small">Acknowledge</button>
+                        </div>
+                    </div>
+
+                    <!-- Low Risk Alerts -->
+                    <div class="alert-card low" data-risk="low">
+                        <div class="alert-header">
+                            <div class="alert-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="alert-status">
+                                <span class="status-badge low">LOW</span>
+                                <span class="alert-time">23 min ago</span>
+                            </div>
+                        </div>
+                        <div class="alert-content">
+                            <h3 class="alert-title">Routine Tracking Update - Multiple Objects</h3>
+                            <p class="alert-description">
+                                Regular orbital tracking update for 15 monitored objects. All trajectories 
+                                within expected parameters.
+                            </p>
+                            <div class="alert-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Objects:</span>
+                                    <span class="detail-value">15 tracked</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status:</span>
+                                    <span class="detail-value">Normal</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Next Update:</span>
+                                    <span class="detail-value">37 min</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="btn btn-outline btn-small">View Details</button>
+                            <button class="btn btn-outline btn-small">Acknowledge</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="alerts.js"></script>
+</body>
+</html>

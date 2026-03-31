@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbital Tracking Map - ADDMS AI</title>
+    <meta name="description" content="Real-time 3D orbital tracking map showing space debris, satellites, and collision risks in Earth orbit.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="map.css">
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="m4.93 4.93 4.24 4.24"/>
+                        <path d="m14.83 9.17 4.24-4.24"/>
+                        <path d="m14.83 14.83 4.24 4.24"/>
+                        <path d="m9.17 14.83-4.24 4.24"/>
+                    </svg>
+                </div>
+                <span class="nav-title">ADDMS AI</span>
+            </div>
+
+            <div class="nav-menu desktop-only">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#crisis" class="nav-link">Crisis Overview</a>
+                <a href="index.html#solution" class="nav-link">Technology</a>
+                <a href="alerts.html" class="nav-link">Alerts</a>
+                <a href="map.html" class="nav-link active">Orbital Map</a>
+                <button class="btn btn-primary">Request Demo</button>
+            </div>
+
+            <button class="mobile-menu-btn mobile-only" onclick="toggleMobileMenu()">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" class="mobile-nav-link" onclick="closeMobileMenu()">Home</a>
+            <a href="index.html#crisis" class="mobile-nav-link" onclick="closeMobileMenu()">Crisis Overview</a>
+            <a href="index.html#solution" class="mobile-nav-link" onclick="closeMobileMenu()">Technology</a>
+            <a href="alerts.html" class="mobile-nav-link" onclick="closeMobileMenu()">Alerts</a>
+            <a href="map.html" class="mobile-nav-link active" onclick="closeMobileMenu()">Orbital Map</a>
+            <button class="btn btn-primary" onclick="closeMobileMenu()">Request Demo</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Header -->
+        <section class="map-header">
+            <div class="container">
+                <h1 class="page-title">Orbital Tracking Map</h1>
+                <p class="page-description">
+                    Real-time visualization of space objects and debris in Earth orbit
+                </p>
+            </div>
+        </section>
+
+        <!-- Map Interface -->
+        <section class="map-interface">
+            <div class="container-fluid">
+                <div class="map-layout">
+                    <!-- Main Map Area -->
+                    <div class="map-container">
+                        <div class="map-controls">
+                            <div class="control-group">
+                                <button class="control-btn" onclick="toggleLayers()">
+                                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                                    </svg>
+                                    Layers
+                                </button>
+                                <button class="control-btn" onclick="setView('2d')" id="view2d">2D</button>
+                                <button class="control-btn active" onclick="setView('3d')" id="view3d">3D</button>
+                            </div>
+                        </div>
+
+                        <div class="orbital-visualization" id="orbitalMap">
+                            <!-- Earth representation -->
+                            <div class="earth-container">
+                                <div class="earth">
+                                    <div class="earth-surface"></div>
+                                    <div class="earth-atmosphere"></div>
+                                </div>
+                            </div>
+
+                            <!-- Orbital paths -->
+                            <div class="orbital-paths">
+                                <div class="orbit-ring leo" style="--delay: 0s;"></div>
+                                <div class="orbit-ring meo" style="--delay: 10s;"></div>
+                                <div class="orbit-ring geo" style="--delay: 20s;"></div>
+                            </div>
+
+                            <!-- Satellites and debris -->
+                            <div class="space-objects">
+                                <!-- ISS -->
+                                <div class="space-object satellite" 
+                                     data-id="ISS-001"
+                                     data-name="International Space Station"
+                                     data-altitude="408"
+                                     data-velocity="7.66"
+                                     data-risk="low"
+                                     style="--orbit-radius: 180px; --orbit-duration: 15s; --orbit-offset: 0deg;"
+                                     onclick="selectObject(this)">
+                                </div>
+
+                                <!-- Critical debris -->
+                                <div class="space-object debris critical" 
+                                     data-id="D-4851"
+                                     data-name="Debris Fragment D-4851"
+                                     data-altitude="412"
+                                     data-velocity="7.65"
+                                     data-risk="critical"
+                                     style="--orbit-radius: 185px; --orbit-duration: 16s; --orbit-offset: 45deg;"
+                                     onclick="selectObject(this)">
+                                </div>
+
+                                <!-- GPS Satellite -->
+                                <div class="space-object satellite" 
+                                     data-id="GPS-IIF-12"
+                                     data-name="GPS Block IIF-12"
+                                     data-altitude="20180"
+                                     data-velocity="3.87"
+                                     data-risk="low"
+                                     style="--orbit-radius: 280px; --orbit-duration: 35s; --orbit-offset: 120deg;"
+                                     onclick="selectObject(this)">
+                                </div>
+
+                                <!-- Debris cluster -->
+                                <div class="space-object debris medium" 
+                                     data-id="DC-9912"
+                                     data-name="Debris Cluster DC-9912"
+                                     data-altitude="785"
+                                     data-velocity="7.45"
+                                     data-risk="medium"
+                                     style="--orbit-radius: 220px; --orbit-duration: 25s; --orbit-offset: 180deg;"
+                                     onclick="selectObject(this)">
+                                </div>
+
+                                <!-- Additional objects -->
+                                <div class="space-object satellite" 
+                                     data-id="S-7721"
+                                     data-name="Starlink-7721"
+                                     data-altitude="550"
+                                     data-velocity="7.59"
+                                     data-risk="low"
+                                     style="--orbit-radius: 200px; --orbit-duration: 18s; --orbit-offset: 270deg;"
+                                     onclick="selectObject(this)">
+                                </div>
+
+                                <div class="space-object debris low" 
+                                     data-id="D-3456"
+                                     data-name="Small Debris D-3456"
+                                     data-altitude="650"
+                                     data-velocity="7.52"
+                                     data-risk="low"
+                                     style="--orbit-radius: 210px; --orbit-duration: 22s; --orbit-offset: 315deg;"
+                                     onclick="selectObject(this)">
+                                </div>
+                            </div>
+
+                            <!-- Map Legend -->
+                            <div class="map-legend">
+                                <h4 class="legend-title">Legend</h4>
+                                <div class="legend-items">
+                                    <div class="legend-item">
+                                        <div class="legend-icon satellite"></div>
+                                        <span>Active Satellites</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-icon debris"></div>
+                                        <span>Space Debris</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-icon critical"></div>
+                                        <span>Critical Risk</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Coordinates Display -->
+                            <div class="coordinates-display">
+                                <div class="coord-title">Current View</div>
+                                <div class="coord-values">
+                                    Lat: <span id="currentLat">0.00°</span><br>
+                                    Lng: <span id="currentLng">0.00°</span><br>
+                                    Alt: <span id="currentAlt">400 km</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="map-sidebar">
+                        <!-- Search and Filters -->
+                        <div class="sidebar-section">
+                            <h3 class="sidebar-title">Filters & Search</h3>
+                            <div class="search-container">
+                                <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.35-4.35"/>
+                                </svg>
+                                <input type="text" placeholder="Search objects..." class="search-input" id="objectSearch" oninput="searchObjects()">
+                            </div>
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" onclick="filterObjects('all')">All</button>
+                                <button class="filter-btn" onclick="filterObjects('satellite')">Satellites</button>
+                                <button class="filter-btn" onclick="filterObjects('debris')">Debris</button>
+                                <button class="filter-btn" onclick="filterObjects('critical')">Critical</button>
+                            </div>
+                        </div>
+
+                        <!-- Object Details -->
+                        <div class="sidebar-section" id="objectDetails" style="display: none;">
+                            <h3 class="sidebar-title">
+                                <span id="objectIcon"></span>
+                                Object Details
+                            </h3>
+                            <div class="object-info">
+                                <div class="info-row">
+                                    <span class="info-label">Name</span>
+                                    <span class="info-value" id="objectName">-</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">ID</span>
+                                    <span class="info-value mono" id="objectId">-</span>
+                                </div>
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="info-label">Altitude</span>
+                                        <span class="info-value" id="objectAltitude">-</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Velocity</span>
+                                        <span class="info-value" id="objectVelocity">-</span>
+                                    </div>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Collision Risk</span>
+                                    <span class="risk-badge" id="objectRisk">-</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Last Update</span>
+                                    <span class="info-value" id="objectUpdate">Just now</span>
+                                </div>
+                                <button class="btn btn-primary btn-small full-width">View Full Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Objects List -->
+                        <div class="sidebar-section">
+                            <h3 class="sidebar-title">Tracked Objects (<span id="objectCount">6</span>)</h3>
+                            <div class="objects-list" id="objectsList">
+                                <!-- Objects will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="map.js"></script>
+</body>
+</html>

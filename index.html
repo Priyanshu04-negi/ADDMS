@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADDMS AI - Autonomous Space Debris Detection & Mitigation</title>
+    <meta name="description"
+        content="Advanced AI-powered space debris detection and mitigation system protecting critical orbital infrastructure from collision threats.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="favicon.ico">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m4.93 4.93 4.24 4.24" />
+                        <path d="m14.83 9.17 4.24-4.24" />
+                        <path d="m14.83 14.83 4.24 4.24" />
+                        <path d="m9.17 14.83-4.24 4.24" />
+                    </svg>
+                </div>
+                <span class="nav-title">ADDMS AI</span>
+            </div>
+
+            <div class="nav-menu desktop-only">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#crisis" class="nav-link">Crisis Overview</a>
+                <a href="#solution" class="nav-link">Technology</a>
+                <a href="alerts.html" class="nav-link">Alerts</a>
+                <a href="map.html" class="nav-link">Orbital Map</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="btn btn-primary">Request Demo</button>
+            </div>
+
+            <button class="mobile-menu-btn mobile-only" onclick="toggleMobileMenu()">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#crisis" class="mobile-nav-link"  onclick="closeMobileMenu()">Crisis Overview</a>
+            <a href="#solution" class="mobile-nav-link" onclick="closeMobileMenu()">Technology</a>
+            <a href="alerts.html" class="mobile-nav-link" onclick="closeMobileMenu()">Alerts</a>
+            <a href="map.html" class="mobile-nav-link" onclick="closeMobileMenu()">Orbital Map</a>
+            <a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a>
+            <button class="btn btn-primary" onclick="closeMobileMenu()">Request Demo</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="earth2.png" alt="Space debris visualization" class="hero-image">
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-particles">
+            <div class="particle" style="--delay: 0s; --duration: 20s; --x: 10%; --y: 20%;"></div>
+            <div class="particle" style="--delay: 2s; --duration: 25s; --x: 80%; --y: 30%;"></div>
+            <div class="particle" style="--delay: 4s; --duration: 30s; --x: 60%; --y: 70%;"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="container">
+                <div class="badge">Space Debris Crisis - Critical Action Needed</div>
+
+                <h1 class="hero-title">
+                    <span class="gradient-text">ADDMS AI</span>
+                </h1>
+
+                <h2 class="hero-subtitle">Autonomous Debris Detection & Mitigation System</h2>
+
+                <p class="hero-description">
+                    Protecting critical space assets from the growing orbital debris crisis.
+                    Advanced AI-powered tracking and prediction to prevent Kessler Syndrome and ensure sustainable space
+                    operations.
+                </p>
+
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollTo('#crisis')">
+                        Explore the Crisis
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-outline" onclick="scrollTo('#solution')">
+                        View Technology
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">10,000+</div>
+                        <div class="stat-label">Tracked Objects in Orbit</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1.2M</div>
+                        <div class="stat-label">Debris Pieces (1-10cm)</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10.5</div>
+                        <div class="stat-label">Fragmentation Events/Year</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section id="crisis" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge badge-warning">Critical Orbital Crisis</div>
+                <h2 class="section-title">The Space Debris Emergency</h2>
+                <p class="section-description">
+                    We're approaching the critical threshold where space debris creates a cascading
+                    collision scenario that could render Earth's orbit unusable for generations.
+                </p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3 class="card-title">The Kessler Syndrome Threat</h3>
+                    <div class="threat-list">
+                        <div class="threat-item">
+                            <div class="threat-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                                </svg>
+                            </div>
+                            <p>Critical threshold may already be reached - even if all launches stopped immediately,
+                                existing debris would continue colliding and multiplying</p>
+                        </div>
+                        <div class="threat-item">
+                            <div class="threat-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <p>Cascade inevitability within 200-250 years unless immediate action is taken</p>
+                        </div>
+                        <div class="threat-item">
+                            <div class="threat-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                            </div>
+                            <p>Self-sustaining collision chain where debris production exceeds natural decay rates</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crisis-stats">
+                    <h3 class="card-title">Current Crisis Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="crisis-stat">
+                            <div class="crisis-number">130M</div>
+                            <div class="crisis-label">Objects (1mm-1cm)</div>
+                        </div>
+                        <div class="crisis-stat">
+                            <div class="crisis-number">11K</div>
+                            <div class="crisis-label">Active Satellites</div>
+                        </div>
+                        <div class="crisis-stat">
+                            <div class="crisis-number">3K+</div>
+                            <div class="crisis-label">New Objects (2024)</div>
+                        </div>
+                        <div class="crisis-stat">
+                            <div class="crisis-number">3/week</div>
+                            <div class="crisis-label">Collision Avoidance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="threats-grid">
+                <div class="threat-card">
+                    <div class="threat-header">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="m4.93 4.93 4.24 4.24" />
+                            <path d="m14.83 9.17 4.24-4.24" />
+                            <path d="m14.83 14.83 4.24 4.24" />
+                            <path d="m9.17 14.83-4.24 4.24" />
+                        </svg>
+                        <div class="threat-impact">Global Infrastructure</div>
+                    </div>
+                    <h4 class="threat-title">Communication Blackouts</h4>
+                    <p class="threat-description">Internet, television, and emergency services at risk</p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-header">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                            <polyline points="17 6 23 6 23 12" />
+                        </svg>
+                        <div class="threat-impact">Financial Crisis</div>
+                    </div>
+                    <h4 class="threat-title">Economic Impact</h4>
+                    <p class="threat-description">$100M+ per satellite loss, rising insurance costs</p>
+                </div>
+
+                <div class="threat-card">
+                    <div class="threat-header">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <div class="threat-impact">Kessler Syndrome</div>
+                    </div>
+                    <h4 class="threat-title">Cascade Effect</h4>
+                    <p class="threat-description">Self-sustaining collision chain threatening all orbital assets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Overview -->
+    <section id="solution" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">Autonomous AI Solution</div>
+                <h2 class="section-title">ADDMS AI System</h2>
+                <p class="section-description">
+                    A comprehensive, software-driven solution that continuously monitors, analyzes,
+                    and responds to space debris threats through three integrated AI components.
+                </p>
+            </div>
+
+            <div class="solution-showcase">
+                <div class="showcase-content">
+                    <h3 class="showcase-title">Advanced Dashboard Interface</h3>
+                    <p class="showcase-description">
+                        Real-time visualization of the complete orbital environment with instant threat alerts,
+                        analytics panels, and historical playback capabilities for comprehensive space situational
+                        awareness.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                            Live 2D/3D orbital environment display
+                        </div>
+                        <div class="feature-item">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 17h5l-5 5v-5z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 19h16v-2a9 9 0 00-9-9H4v11z" />
+                            </svg>
+                            Immediate notifications for collision risks
+                        </div>
+                        <div class="feature-item">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                            Real-time analytics and threat assessment
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        Explore Dashboard
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="showcase-image">
+                    <img src="bg2.jpg" alt="ADDMS AI Dashboard" class="dashboard-preview">
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        </svg>
+                    </div>
+                    <div class="feature-highlight">Multi-sensor Integration</div>
+                    <h4 class="feature-title">Real-Time Tracking</h4>
+                    <p class="feature-description">Live visualization and monitoring of 40,000+ orbital objects with
+                        interactive 2D/3D displays</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <div class="feature-highlight">Predictive Analytics</div>
+                    <h4 class="feature-title">AI-Powered Detection</h4>
+                    <p class="feature-description">Advanced machine learning algorithms for autonomous debris detection
+                        and trajectory prediction</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <div class="feature-highlight">Autonomous Response</div>
+                    <h4 class="feature-title">Collision Prevention</h4>
+                    <p class="feature-description">Automated threat assessment and response recommendations to protect
+                        critical space assets</p>
+                </div>
+            </div>
+
+            <div class="tech-overview">
+                <div class="tech-image">
+                    <img src="sat.jpg" alt="Satellite Technology" class="satellite-image">
+                </div>
+                <div class="tech-content">
+                    <h3 class="tech-title">Multi-Modal Sensor Integration</h3>
+                    <p class="tech-description">
+                        The system automatically ingests data from radar range-Doppler, optical imagery,
+                        and Two-Line Element sets to detect, track, and predict trajectories of debris in Low Earth
+                        Orbit.
+                    </p>
+                    <div class="tech-stats">
+                        <div class="tech-stat">
+                            <div class="tech-number">99.8%</div>
+                            <div class="tech-label">Detection Accuracy</div>
+                        </div>
+                        <div class="tech-stat">
+                            <div class="tech-number">&lt;0.5s</div>
+                            <div class="tech-label">Response Time</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline">
+                        Technical Specifications
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="contact" class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Secure Earth's Orbital Future</h2>
+                <p class="cta-description">
+                    Join leading space agencies and commercial operators in implementing ADDMS AI
+                    to protect critical space infrastructure and ensure sustainable orbital operations.
+                </p>
+            </div>
+
+            <div class="cta-cards">
+                <div class="cta-card">
+                    <div class="cta-icon">
+                        <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <h3 class="cta-card-title">Schedule Demo</h3>
+                        <p class="cta-card-description">Experience ADDMS AI's capabilities with a personalized
+                            demonstration</p>
+                    </div>
+                </div>
+
+                <div class="cta-card">
+                    <div class="cta-icon">
+                        <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <h3 class="cta-card-title">Technical Brief</h3>
+                        <p class="cta-card-description">Download comprehensive technical documentation and
+                            implementation guide</p>
+                    </div>
+                </div>
+
+                <div class="cta-card">
+                    <div class="cta-icon">
+                        <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM12 18.75a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V19.5a.75.75 0 01.75-.75zM18.364 5.636a.75.75 0 010 1.061l-1.591 1.591a.75.75 0 01-1.061-1.061l1.591-1.591a.75.75 0 011.061 0zM7.288 16.712a.75.75 0 010 1.061l-1.591 1.591a.75.75 0 11-1.061-1.061l1.591-1.591a.75.75 0 011.061 0zM18.364 18.364a.75.75 0 01-1.061 0l-1.591-1.591a.75.75 0 111.061-1.061l1.591 1.591a.75.75 0 010 1.061zM7.288 7.288a.75.75 0 01-1.061 0L4.636 5.697a.75.75 0 011.061-1.061l1.591 1.591a.75.75 0 010 1.061zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM5.25 12a.75.75 0 01-.75.75H2.25a.75.75 0 010-1.5H4.5a.75.75 0 01.75.75z" />
+                        </svg>
+                        <h3 class="cta-card-title">Emergency Consultation</h3>
+                        <p class="cta-card-description">Immediate support for critical orbital threats and collision
+                            risks</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-actions">
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large">
+                        Request Demo
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </button>
+                    <button class="btn btn-outline btn-large">Download Technical Brief</button>
+                </div>
+                <div class="cta-urgency">
+                    <h4 class="urgency-title">Critical Implementation Timeline</h4>
+                    <p class="urgency-description">
+                        With debris multiplication rates increasing exponentially, early adoption of ADDMS AI
+                        is essential for protecting your space assets and maintaining operational continuity.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

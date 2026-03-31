@@ -1,0 +1,677 @@
+/* Map Page Specific Styles */
+
+.container-fluid {
+  max-width: 100%;
+  padding: 0 1rem;
+}
+
+.map-header {
+  padding-bottom: 0.6rem;
+  padding-top: 4.3rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(30, 30, 59, 0.3) 0%, transparent 100%);
+}
+.main-content{
+  background-image:url("map.png") ;
+  background-size: cover;
+}
+
+/* Map Layout */
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 1.5rem;
+  min-height: calc(100vh - 200px);
+    /* background-image: url("map.png");
+  background-size: cover; */
+
+}
+
+.map-container {
+  background: rgba(30, 30, 59, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: blur(10px);
+  /* min-height: calc(100vh - 200px); */
+    max-height: 37.6rem;
+
+}
+
+/* Map Controls */
+.map-controls {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  display: flex;
+  gap: 0.5rem;
+  
+}
+
+.control-group {
+  display: flex;
+  background: rgba(15, 15, 35, 0.9);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  
+}
+
+.control-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.control-btn.active {
+  background: var(--primary-blue);
+  color: white;
+}
+
+.control-btn:hover:not(.active) {
+  color: var(--text-primary);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+/* Orbital Visualization */
+.orbital-visualization {
+  height: 600px;
+  position: relative;
+  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.1) 0%, rgba(8, 8, 23, 0.8) 70%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+/* Earth */
+.earth-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+}
+
+.earth {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  animation: earthRotate 60s linear infinite;
+}
+
+.earth-surface {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #4ade80, #22c55e, #16a34a, #15803d);
+  position: relative;
+  overflow: hidden;
+}
+
+.earth-surface::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(21, 128, 61, 0.3) 3px,
+    rgba(21, 128, 61, 0.3) 6px
+  );
+  animation: earthSurface 30s linear infinite;
+}
+
+.earth-atmosphere {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 60%, rgba(59, 130, 246, 0.2) 80%, rgba(59, 130, 246, 0.1) 100%);
+  animation: atmosphereGlow 4s ease-in-out infinite alternate;
+}
+
+/* Orbital Paths */
+.orbital-paths {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-ring {
+  position: absolute;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  animation: orbitRotate 30s linear infinite;
+}
+
+.orbit-ring.leo {
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.orbit-ring.meo {
+  width: 240px;
+  height: 240px;
+  margin: -120px 0 0 -120px;
+  border-color: rgba(6, 182, 212, 0.3);
+  animation-duration: 40s;
+}
+
+.orbit-ring.geo {
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
+  border-color: rgba(168, 85, 247, 0.2);
+  animation-duration: 50s;
+}
+
+/* Space Objects */
+.space-objects {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+
+.space-object {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+  top: 50%;
+  left: 50%;
+  transform-origin: 50% 50%;
+  animation: objectOrbit var(--orbit-duration, 20s) linear infinite;
+}
+
+.space-object::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orbit-radius, 200px);
+  height: var(--orbit-radius, 200px);
+  margin: calc(var(--orbit-radius, 200px) / -2) 0 0 calc(var(--orbit-radius, 200px) / -2);
+  transform: rotate(var(--orbit-offset, 0deg));
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+
+.space-object.satellite {
+  background: var(--primary-blue);
+  box-shadow: 0 0 10px var(--primary-blue);
+}
+
+.space-object.debris {
+  background: var(--warning);
+  box-shadow: 0 0 8px var(--warning);
+}
+
+.space-object.critical {
+  background: #dc2626;
+  box-shadow: 0 0 12px #dc2626;
+  animation: criticalPulse 2s ease-in-out infinite;
+}
+
+.space-object.medium {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.space-object.low {
+  background: var(--success);
+  box-shadow: 0 0 6px var(--success);
+}
+
+.space-object:hover {
+  transform: scale(1.5);
+  z-index: 10;
+}
+
+.space-object.selected {
+  transform: scale(2);
+  z-index: 20;
+  box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+}
+
+/* Map Legend */
+.map-legend {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(15, 15, 35, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  backdrop-filter: blur(10px);
+  min-width: 180px;
+}
+
+.legend-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.legend-icon {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-icon.satellite {
+  background: var(--primary-blue);
+  box-shadow: 0 0 4px var(--primary-blue);
+}
+
+.legend-icon.debris {
+  /* background: var(--warning); */
+  box-shadow: 0 0 4px var(--warning);
+  background: #f59e0b;
+}
+
+.legend-icon.critical {
+  background: #dc2626;
+  box-shadow: 0 0 4px #dc2626;
+}
+
+/* Coordinates Display */
+.coordinates-display {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(15, 15, 35, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  backdrop-filter: blur(10px);
+  font-family: 'Monaco', 'Menlo', monospace;
+}
+
+.coord-title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.coord-values {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+/* Sidebar */
+.map-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar-section {
+  background: rgba(30, 30, 59, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Search */
+.search-container {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-input {
+  width: 100%;
+  background: var(--space-medium);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Filter Buttons */
+.filter-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  background: var(--space-medium);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--text-secondary);
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn.active {
+  background: var(--primary-blue);
+  color: white;
+  border-color: var(--primary-blue);
+}
+
+.filter-btn:hover:not(.active) {
+  color: var(--text-primary);
+  border-color: var(--primary-blue);
+}
+
+/* Object Details */
+.object-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.info-value.mono {
+  font-family: 'Monaco', 'Menlo', monospace;
+}
+
+.risk-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.risk-badge.critical {
+  background: var(--warning);
+  color: white;
+}
+
+.risk-badge.medium {
+  background: #f59e0b;
+  color: white;
+}
+
+.risk-badge.low {
+  background: var(--success);
+  color: white;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* Objects List */
+.objects-list {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.object-item {
+  background: rgba(30, 30, 59, 0.3);
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.object-item:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--primary-blue);
+}
+
+.object-item.selected {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--primary-blue);
+}
+
+.object-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.object-type {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.object-type svg {
+  width: 16px;
+  height: 16px;
+}
+
+.object-type.satellite svg {
+  color: var(--primary-blue);
+}
+
+.object-type.debris svg {
+  color: var(--warning);
+}
+
+.object-id {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.object-name {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.object-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Animations */
+@keyframes earthRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes earthSurface {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes atmosphereGlow {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes objectOrbit {
+  from { 
+    transform: rotate(0deg) translateX(var(--orbit-radius, 200px)) rotate(0deg); 
+  }
+  to { 
+    transform: rotate(360deg) translateX(var(--orbit-radius, 200px)) rotate(-360deg); 
+  }
+}
+
+@keyframes criticalPulse {
+  0%, 100% { 
+    box-shadow: 0 0 12px #dc2626;
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 20px #dc2626, 0 0 30px #dc2626;
+    transform: scale(1.2);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .map-sidebar {
+    order: -1;
+  }
+  
+  .sidebar-section {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .orbital-visualization {
+    height: 400px;
+  }
+  
+  .earth-container {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .orbit-ring.leo {
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+  }
+  
+  .orbit-ring.meo {
+    width: 160px;
+    height: 160px;
+    margin: -80px 0 0 -80px;
+  }
+  
+  .orbit-ring.geo {
+    width: 200px;
+    height: 200px;
+    margin: -100px 0 0 -100px;
+  }
+  
+  .map-legend {
+    bottom: 0.5rem;
+    left: 0.5rem;
+    padding: 0.75rem;
+  }
+  
+  .coordinates-display {
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.5rem;
+  }
+  
+  .filter-buttons {
+    grid-template-columns: 1fr;
+  }
+}
